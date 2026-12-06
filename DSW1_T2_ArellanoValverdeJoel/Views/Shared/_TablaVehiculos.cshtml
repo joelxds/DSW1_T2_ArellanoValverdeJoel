@@ -1,0 +1,41 @@
+@model IEnumerable<Vehiculo>
+
+@if (Model != null && Model.Any())
+{
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Id</th>
+            <th>Placa</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Año</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.Id</td>
+                <td>@v.Placa</td>
+                <td>@v.Marca</td>
+                <td>@v.Modelo</td>
+                <td>@v.Anio</td>
+                <td>@v.Precio?.ToString("N2")</td>
+                <td>@v.Estado</td>
+                <td>
+                    <a asp-controller="Vehiculo" asp-action="Editar" asp-route-id="@v.Id">Editar</a>
+                    <form asp-controller="Vehiculo" asp-action="Eliminar" method="post" style="display:inline"
+                          onsubmit="return confirm('¿Seguro que desea eliminar este vehículo?');">
+                        <input type="hidden" name="id" value="@v.Id" />
+                        <button type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </table>
+}
+else
+{
+    <p>No hay vehículos para mostrar.</p>
+}

@@ -1,0 +1,46 @@
+@model Vehiculo
+@{ ViewData["Title"] = "Editar vehículo"; }
+
+<h2>Editar vehículo</h2>
+
+@if (ViewBag.Mensaje != null)
+{
+    <p>@ViewBag.Mensaje</p>
+}
+
+<form asp-action="Editar" method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+    <input type="hidden" asp-for="Id" />
+    <p>
+        <label asp-for="Placa"></label><br />
+        <input asp-for="Placa" />
+        <span asp-validation-for="Placa"></span>
+    </p>
+    <p>
+        <label asp-for="Marca"></label><br />
+        <input asp-for="Marca" />
+        <span asp-validation-for="Marca"></span>
+    </p>
+    <p>
+        <label asp-for="Modelo"></label><br />
+        <input asp-for="Modelo" />
+        <span asp-validation-for="Modelo"></span>
+    </p>
+    <p>
+        <label asp-for="Anio"></label><br />
+        <input asp-for="Anio" />
+        <span asp-validation-for="Anio"></span>
+    </p>
+    <p>
+        <label asp-for="Precio"></label><br />
+        <input asp-for="Precio" />
+        <span asp-validation-for="Precio"></span>
+    </p>
+    <p>
+        <label asp-for="Estado"></label><br />
+        <select asp-for="Estado" asp-items="@(new SelectList(Vehiculo.EstadosValidos, Model.Estado))"></select>
+        <span asp-validation-for="Estado"></span>
+    </p>
+    <button type="submit">Actualizar</button>
+    <a asp-action="Index">Cancelar</a>
+</form>

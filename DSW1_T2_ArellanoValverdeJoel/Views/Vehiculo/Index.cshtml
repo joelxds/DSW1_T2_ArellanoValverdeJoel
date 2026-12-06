@@ -1,0 +1,16 @@
+@model IEnumerable<Vehiculo>
+@{ ViewData["Title"] = "Vehículos"; }
+
+<h2>Vehículos registrados</h2>
+
+@if (ViewBag.Mensaje != null)
+{
+    <p>@ViewBag.Mensaje</p>
+}
+
+<a asp-action="Crear">Nuevo vehículo</a>
+
+<br />
+<br />
+
+<partial name="_TablaVehiculos" model="Model" />
